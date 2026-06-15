@@ -42,7 +42,7 @@ class CheckCommand(BaseCommand):
         "umdk-urpc-umq-devel",
         "umdk-urpc-umq-tools",
         "sysSentry",
-        "libobmm",
+        "obmm",
         "qemu",
         "libvirt",
         "memlinkd",
