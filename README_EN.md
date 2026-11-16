@@ -1,4 +1,5 @@
 # ub-pkg-manager
+English | [简体中文](./README.md)
 
 ## Project Overview
 
