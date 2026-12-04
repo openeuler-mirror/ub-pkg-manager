@@ -13,45 +13,21 @@ ub-pkg-manager 是一套用于管理、部署和监控 UB OS 软件包的工具�
 ├── src/            
 ├── README.md            # 说明文档
 ├── setup.py             # 项目安装配置
-├── ub-pkg-manager.service  # ub-pkg-manager 组件系统服务配置
-├── ub-pkg-manager.spec     
-├── ub-pkg-mem.service       # ub-okg-mem 组件系统服务配置
-├── ub-pkg-urma.service      # ub-pkg-urma 组件系统服务配置
-├── ub-pkg-virt.service      # ub-pkg-virt 组件系统服务配置
 ```
 
 ### 源代码目录结构
 
 ```
-src/ub_manage/
-├── cli/                 # 命令行接口实现
-│   ├── commands/        # 具体命令实现
-│   │   ├── __init__.py  # 命令模块初始化
-│   │   ├── base.py      # 基础命令类
-│   │   ├── check.py     # 检查相关命令
-│   │   ├── update.py    # 更新相关命令
-│   ├── framework/       # 命令行框架
-│   │   ├── __init__.py  # 框架模块初始化
-│   │   ├── args.py      # 参数处理
-│   │   ├── base.py      # 基础命令类
-│   │   ├── executor.py  # 命令执行器
-│   │   ├── help.py      # 帮助系统
-│   │   ├── parser.py    # 命令解析器
-│   │   ├── register.py  # 命令注册器
-│   ├── __init__.py      # CLI 模块初始化
-│   ├── cmd.py           # 命令行应用主类
-├── etc/                 # 配置文件目录
-│   ├── check.yml        # 检查配置文件
-│   ├── ko.yml           # 模块配置文件
-├── scripts/             # 脚本文件目录
-│   ├── 00-ub-pkg-manager.sh  # ub-pkg-manager 组件脚本
-│   ├── 01-ub-pkg-urma.sh     # ub-pkg-urma 组件脚本
-│   ├── 02-ub-pkg-mem.sh      # ub-okg-mem 组件脚本
-│   ├── 03-ub-pkg-virt.sh     # ub-pkg-virt 组件脚本
-│   ├── ub-pkg-common.sh      # 通用脚本
-├── __init__.py          # 包初始化
-├── __main__.py          # 主入口点
-├── log.py               # 日志模块
+src
+├── modules_conf
+│   ├── dracut.conf.d     # 禁止ub的ko打包进initramfs
+│   ├── modprobe.d        # 配置ko参数
+│   └── modules-load.d    # 设置ko启动加载
+└── ub_manage
+    ├── cli               # 命令行接口实现
+    │   ├── commands      # 具体命令实现
+    │   └── framework     # 命令行框架
+    ├── etc               # 配置文件目录
 ```
 
 ## 命令行工具使用指南
@@ -113,7 +89,7 @@ ub-pkg-cli check -c
 > ```yaml
 > # 需要检查的第三方服务，多个服务以列表的方式配置
 > external_service:
->   - lcne
+>   - ubm
 >   - mami
 > test_kit:
 >   - name: urma_perftest
@@ -140,7 +116,7 @@ ub-pkg-cli check -c
 #### dump 命令
 
 ```shell
-# 导出文件`/etc/modprobe.d/ub-pkg-manager.conf`设置的所有配置项
+# 导出文件`/etc/modprobe.d/ub-*.conf`设置的所有配置项
 ub-pkg-cli dump --file /home/ub-options.yml
 ```
 
@@ -203,38 +179,6 @@ rpm -ivh ~/rpmbuild/RPMS/aarch64/ub-pkg-virt-*.rpm
 rpm -ivh ~/rpmbuild/RPMS/aarch64/ub-pkg-urma-*.rpm
 ```
 
-### 服务启动配置
-
-#### 1. ub-pkg-mem 服务
-
-```bash
-# 启动服务
-systemctl start ub-pkg-mem
-
-# 查看服务状态
-systemctl status ub-pkg-mem
-```
-
-#### 2. ub-pkg-virt 服务
-
-```bash
-# 启动服务
-systemctl start ub-pkg-virt
-
-# 查看服务状态
-systemctl status ub-pkg-virt
-```
-
-#### 3. ub-pkg-urma 服务
-
-```bash
-# 启动服务
-systemctl start ub-pkg-urma
-
-# 查看服务状态
-systemctl status ub-pkg-urma
-```
-
 #### 4. Ub-pkg-cli命令行
 
 ```bash
@@ -244,7 +188,7 @@ ub-pkg-cli --version
 ### 配置文件位置
 
 - 主要配置文件：`/etc/ub-pkg-manager/`
-- 模块配置：`/etc/modprobe.d/ub-pkg-manager.conf`
+- 模块配置：`/etc/modprobe.d/ub-mem.conf`
 
 ## 使用示例
 

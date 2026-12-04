@@ -74,7 +74,7 @@ class KO(Module):
 class Conf:
     conf_folder = "/etc/ub-pkg-manager/"
     ko_bak_file = "/etc/ub-pkg-manager/.ko.d/ko.yml"
-    ko_config = "/etc/modprobe.d/ub-pkg-manager.conf"
+    ko_config = "/etc/modprobe.d/ub-*.conf"
 
     @property
     def scene_dir(self):
