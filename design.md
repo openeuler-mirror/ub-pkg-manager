@@ -72,25 +72,6 @@ graph TD
 - **check.yml**：定义ub基础能力检测的配置
 - **ko.yml**：定义内核模块的配置信息，便于内核模块的配置有效性检查
 
-### 3.3 服务模块
-
-服务模块通过 systemd 服务配置文件实现，位于项目根目录。
-
-- **ub-pkg-manager.service**：ub-pkg-manager服务配置
-- **ub-pkg-urma.service**：统一资源管理服务配置
-- **ub-pkg-mem.service**：内存管理服务配置
-- **ub-pkg-virt.service**：设备虚拟化服务配置
-
-### 3.4 脚本模块
-
-脚本模块位于 `src/ub_manage/scripts/` 目录，提供服务启动和管理的脚本。
-
-- **ub-pkg-common.sh**：通用脚本函数和配置
-- **00-ub-pkg-manager.sh**：主服务启动脚本
-- **01-ub-pkg-urma.sh**：统一资源管理服务启动脚本
-- **02-ub-pkg-mem.sh**：内存管理服务启动脚本
-- **03-ub-pkg-virt.sh**：设备虚拟化服务启动脚本
-
 ## 4. 接口说明
 
 ### 4.1 命令行接口
@@ -155,7 +136,7 @@ ub-pkg-cli [command] [subcommand] [options]
   >         value: 30000
   > ```
 
-- **dump**：导出文件`/etc/modprobe.d/ub-pkg-manager.conf`设置的所有配置项
+- **dump**：导出文件`/etc/modprobe.d/ub-*.conf`设置的所有配置项
 
   ```shell
   ub-pkg-cli dump --file /home/ub-options.yml
@@ -193,7 +174,7 @@ ub-pkg-cli [command] [subcommand] [options]
 
 ```yaml
 external_service:
-  - lcne
+  - ubm
   - mami
 test_kit:
   - name: urma_perftest
@@ -203,7 +184,7 @@ test_kit:
     result: bytes\s+iterations\s+t_min\[us\]\s+t_max\[ux\]
 ```
 
-- **内核模块配置**：`/etc/modprobe.d/ub-pkg-manager.conf`
+- **内核模块配置**：`/etc/modprobe.d/ub-*.conf`
 
 ```ini
 options obmm mempool_size=1G mempool_refill_timeout=30000 mempool_allocator=hugetlb_pud mem_allocator_granu=2m skip_cache_maintain=FALSE
@@ -282,38 +263,6 @@ rpm -ivh ~/rpmbuild/RPMS/aarch64/ub-pkg-virt-*.rpm
 rpm -ivh ~/rpmbuild/RPMS/aarch64/ub-pkg-urma-*.rpm
 ```
 
-### 6.2 服务启动配置
-
-#### 6.2.1 ub-pkg-mem 服务
-
-```bash
-# 启动服务
-systemctl start ub-pkg-mem
-
-# 查看服务状态
-systemctl status ub-pkg-mem
-```
-
-#### 6.2.2 ub-pkg-virt 服务
-
-```bash
-# 启动服务
-systemctl start ub-pkg-virt
-
-# 查看服务状态
-systemctl status ub-pkg-virt
-```
-
-#### 6.2.3 ub-pkg-urma 服务
-
-```bash
-# 启动服务
-systemctl start ub-pkg-urma
-
-# 查看服务状态
-systemctl status ub-pkg-urma
-```
-
 #### 6.2.4ub-pkg-cli命令行
 
 ```bash
@@ -323,5 +272,5 @@ ub-pkg-cli --version
 ### 6.3 配置文件位置
 
 - 主要配置文件：`/etc/ub-pkg-manager/check.yml`
-- 内核模块配置：`/etc/modprobe.d/ub-pkg-manager.conf`
+- 内核模块配置：`/etc/modprobe.d/ub-*.conf`
 

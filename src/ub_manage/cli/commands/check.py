@@ -31,7 +31,6 @@ class CheckCommand(BaseCommand):
         "ubctl",
         'ubutils',
         "libummu",
-        "libcdma",
         "umdk-urma-lib",
         "umdk-urma-bin",
         "umdk-urpc-umq",
@@ -46,32 +45,38 @@ class CheckCommand(BaseCommand):
         "qemu",
         "libvirt",
         "memlinkd",
+        "ub-pkg-devm",
         "ub-pkg-urma",
         "ub-pkg-mem",
         "ub-pkg-virt",
     ]
     drive = [
         "ubfi",
+        "ubus",
         "ummu_core",
         "ummu",
-        "ubus",
-        "hisi_ubus",
-        "cdma",
         "ummu_pmu",
-        "ub_fwctl",
-        "cis",
+        "hisi_ubus",
         "odf",
+        "cis",
+        "ub_fwctl",
         "ubase",
-        "ubl",
-        "unic",
+        "ubdevshm",
+        "obmm",
+        "sentry_remote_reporter",
+        "sentry_reporter",
+        "sentry_msg_helper",
         "ubcore",
         "uburma",
-        "udma",
         "ubagg",
-        "obmm",
-        "sentry_reporter",
-        "sentry_remote_reporter",
+        "ipourma",
+        "udma",
+        "unic",
+        "ubl",
         "vfio_ub",
+        "ubmem_vmmu",
+        "ubmempfd",
+        "ubaseproxy",
     ]
 
     check_file = "/etc/ub-pkg-manager/check.yml"
@@ -223,9 +228,6 @@ class CheckCommand(BaseCommand):
         Displays the results in a formatted table.
         """
         default_service = [
-            "ub-pkg-urma",
-            "ub-pkg-mem",
-            "ub-pkg-virt",
         ]
         if self._check_config and self._check_config["external_service"]:
             default_service.extend(self._check_config["external_service"])

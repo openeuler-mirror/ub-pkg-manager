@@ -13,11 +13,6 @@ ub-pkg-manager is a tool set used to manage, deploy, and monitor UB OS software 
 ├── src/            
 ├── README.md             # Description document
 ├── setup.py             # Project installation and configuration
-├── ub-pkg-manager.service  # ub-pkg-manager component system service configuration
-├── ub-pkg-manager.spec     
-├── ub-pkg-mem.service       # ub-okg-mem component system service configuration
-├── ub-pkg-urma.service      # ub-pkg-urma component system service configuration
-├── ub-pkg-virt.service      # ub-pkg-virt component system service configuration
 ```
 
 ### Source Code Directory Structure
@@ -26,29 +21,9 @@ ub-pkg-manager is a tool set used to manage, deploy, and monitor UB OS software 
 src/ub_manage/
 ├── cli/                 # Command-line interface implementation
 │ ├── commands/        # Specific command implementation
-│   │   ├── __init__.py  # Command module initialization
-│   │   ├── base.py      # Basic commands
-│   │   ├── check.py     # Check-related commands
-│   │   ├── update.py    # Update-related commands
 │   ├── framework/       # Command-line framework
-│   │   ├── __init__.py  # Framework module initialization
-│   │   ├── args.py      # Parameter processing
-│   │   ├── base.py      # Basic commands
-│   │   ├── executor.py  # Command executor
-│   │   ├── help.py      # Help system
-│   │   ├── parser.py    # Command parser
-│   │   ├── register.py  # command register
-│   ├── __init__.py      # CLI module initialization
-│   ├── cmd.py           # Main class of the command line application
 ├── etc/                 # Configuration file directory
-│   ├── check.yml        # Check the configuration file.
-│   ├── ko.yml           # Module configuration file
 ├── scripts/             # Script file directory
-│   ├── 00-ub-pkg-manager.sh  # ub-pkg-manager component script
-│   ├── 01-ub-pkg-urma.sh     # ub-pkg-urma component script
-│   ├── 02-ub-pkg-mem.sh      # ub-okg-mem component script
-│   ├── 03-ub-pkg-virt.sh     # ub-pkg-virt component script
-│   ├── ub-pkg-common.sh      # Common script
 ├── __init__.py          # Package initialization
 ├── __main__.py          # Main entry point
 ├── log.py               # Log module
@@ -114,7 +89,7 @@ You can add test suites and to-be-checked third-party services by modifying the 
 > ```yaml
 > # To-be-checked third-party services are configured in a list.
 > external_service:
->   - lcne
+>   - ubm
 >   - mami
 > test_kit:
 >   - name: urma_perftest
@@ -141,7 +116,7 @@ You can add test suites and to-be-checked third-party services by modifying the 
 #### dump
 
 ```shell
-# Export all configuration items set in the `/etc/modprobe.d/ub-pkg-manager.conf` file.
+# Export all configuration items set in the `/etc/modprobe.d/ub-*.conf` file.
 ub-pkg-cli dump --file /home/ub-options.yml
 ```
 
@@ -204,38 +179,6 @@ rpm -ivh ~/rpmbuild/RPMS/aarch64/ub-pkg-virt-*.rpm
 rpm -ivh ~/rpmbuild/RPMS/aarch64/ub-pkg-urma-*.rpm
 ```
 
-### Service Initiation Configurations
-
-#### 1. ub-pkg-mem service
-
-```bash
-# Start the service.
-systemctl start ub-pkg-mem
-
-# Check the service status.
-systemctl status ub-pkg-mem
-```
-
-#### 2. ub-pkg-virt service
-
-```bash
-# Start the service.
-systemctl start ub-pkg-virt
-
-# Check the service status.
-systemctl status ub-pkg-virt
-```
-
-#### 3. ub-pkg-urma service
-
-```bash
-# Start the service.
-systemctl start ub-pkg-urma
-
-# Check the service status.
-systemctl status ub-pkg-urma
-```
-
 #### 4. Ub-pkg-cli command line
 
 ```bash
@@ -245,7 +188,7 @@ ub-pkg-cli --version
 ### Configuration File Location
 
 - The main configuration file: `/etc/ub-pkg-manager/`
-- Module configuration: `/etc/modprobe.d/ub-pkg-manager.conf`
+- Module configuration: `/etc/modprobe.d/ub-mem.conf`
 
 ## Example
 
